@@ -5,8 +5,8 @@ import createContextHook from '@nkzw/create-context-hook';
 import { Technique, Position, TechniqueType, RecallRating, ReviewSession } from '@/types';
 import { generateId } from '@/utils/helpers';
 
-const TECHNIQUES_KEY = 'rollwise_techniques';
-const REVIEWS_KEY = 'rollwise_reviews';
+const TECHNIQUES_KEY = 'matiq_techniques';
+const REVIEWS_KEY = 'matiq_reviews';
 
 export const [TechniqueProvider, useTechniques] = createContextHook(() => {
   const [techniques, setTechniques] = useState<Technique[]>([]);

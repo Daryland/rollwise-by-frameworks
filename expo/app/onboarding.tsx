@@ -215,8 +215,8 @@ export default function OnboardingScreen() {
 
             {step === 0 && (
               <Animated.View style={[styles.welcomeSection, { opacity: fadeAnim }]}>
-                <Text style={styles.brandText}>ROLLWISE</Text>
-                <Text style={styles.tagline}>Getting Wiser Every Roll</Text>
+                <Text style={styles.brandText}>MATIQ</Text>
+                <Text style={styles.tagline}>Intelligence Developed Through Drilling</Text>
                 <Text style={styles.byLine}>by Frameworks</Text>
               </Animated.View>
             )}

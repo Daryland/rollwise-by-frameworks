@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import createContextHook from '@nkzw/create-context-hook';
 import { UserProfile, BeltLevel } from '@/types';
 
-const STORAGE_KEY = 'rollwise_user';
+const STORAGE_KEY = 'matiq_user';
 
 const defaultUser: UserProfile = {
   id: '',

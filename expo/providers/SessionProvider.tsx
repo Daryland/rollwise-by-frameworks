@@ -5,7 +5,7 @@ import createContextHook from '@nkzw/create-context-hook';
 import { Session } from '@/types';
 import { generateId, calculateStreak, getToday } from '@/utils/helpers';
 
-const STORAGE_KEY = 'rollwise_sessions';
+const STORAGE_KEY = 'matiq_sessions';
 
 export const [SessionProvider, useSessions] = createContextHook(() => {
   const [sessions, setSessions] = useState<Session[]>([]);
