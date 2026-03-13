@@ -1,10 +1,10 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Stack } from "expo-router";
+import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { StatusBar } from "expo-status-bar";
-import { UserProvider } from "@/providers/UserProvider";
+import { UserProvider, useUser } from "@/providers/UserProvider";
 import { SessionProvider } from "@/providers/SessionProvider";
 import { TechniqueProvider } from "@/providers/TechniqueProvider";
 import Colors from "@/constants/colors";
@@ -14,6 +14,20 @@ void SplashScreen.preventAutoHideAsync();
 const queryClient = new QueryClient();
 
 function RootLayoutNav() {
+  const { user, isLoading } = useUser();
+  const router = useRouter();
+  const segments = useSegments();
+
+  useEffect(() => {
+    if (isLoading) return;
+    const inOnboarding = segments[0] === 'onboarding';
+    if (!user.onboardingComplete && !inOnboarding) {
+      router.replace('/onboarding');
+    } else if (user.onboardingComplete && inOnboarding) {
+      router.replace('/');
+    }
+  }, [user.onboardingComplete, isLoading, segments, router]);
+
   return (
     <Stack
       screenOptions={{

@@ -26,11 +26,6 @@ export default function HomeScreen() {
   const streakAnim = useRef(new Animated.Value(0)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
-  useEffect(() => {
-    if (!user.onboardingComplete) {
-      router.replace('/onboarding');
-    }
-  }, [user.onboardingComplete, router]);
 
   useEffect(() => {
     Animated.parallel([
