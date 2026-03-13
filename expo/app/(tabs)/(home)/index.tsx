@@ -147,7 +147,7 @@ export default function HomeScreen() {
 
         <TouchableOpacity
           style={styles.reviewButton}
-          onPress={() => router.push('/(tabs)/techniques')}
+          onPress={() => router.push('/review')}
           activeOpacity={0.85}
           testID="review-mode-btn"
         >

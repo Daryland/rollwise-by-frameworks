@@ -54,6 +54,14 @@ function RootLayoutNav() {
         name="technique-detail"
         options={{ title: "Technique" }}
       />
+      <Stack.Screen
+        name="settings"
+        options={{ title: "Settings", presentation: "modal" }}
+      />
+      <Stack.Screen
+        name="review"
+        options={{ headerShown: false, presentation: "fullScreenModal" }}
+      />
     </Stack>
   );
 }

@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
+import { useRouter } from 'expo-router';
 import {
   Settings,
   Flame,
@@ -43,7 +43,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ color: string; size: number
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
-
+  const router = useRouter();
   const { user } = useUser();
   const { publishedSessions, streak, totalMatTime } = useSessions();
   const { techniques, reviewSessions } = useTechniques();
@@ -130,7 +130,7 @@ export default function ProfileScreen() {
       >
         <View style={styles.header}>
           <Text style={styles.headerTitle}>Profile</Text>
-          <TouchableOpacity style={styles.settingsBtn}>
+          <TouchableOpacity style={styles.settingsBtn} onPress={() => router.push('/settings')}>
             <Settings color={Colors.gray300} size={22} />
           </TouchableOpacity>
         </View>

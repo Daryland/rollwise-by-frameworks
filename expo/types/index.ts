@@ -108,3 +108,16 @@ export interface Challenge {
   winnerId?: string;
   status: 'active' | 'completed' | 'declined';
 }
+
+export type FriendRequestStatus = 'pending' | 'accepted' | 'declined';
+
+export interface FriendRequest {
+  id: string;
+  fromUserId: string;
+  fromUsername: string;
+  fromBelt: BeltLevel;
+  toUserId: string;
+  toUsername: string;
+  status: FriendRequestStatus;
+  createdAt: string;
+}
