@@ -1,0 +1,32 @@
+const Colors = {
+  navy: '#0D1B2A',
+  navyLight: '#1B2D45',
+  navyMid: '#152238',
+  gold: '#F4C430',
+  goldDark: '#D4A820',
+  goldLight: '#F7D560',
+  offWhite: '#F5F5F0',
+  white: '#FFFFFF',
+  gray100: '#E8E8E3',
+  gray200: '#D0D0CB',
+  gray300: '#A0A09B',
+  gray400: '#707070',
+  gray500: '#505050',
+  gray600: '#383838',
+  gray700: '#2A2A2A',
+  card: '#152238',
+  cardBorder: '#1E3050',
+  success: '#34C759',
+  error: '#FF3B30',
+  warning: '#FF9500',
+  info: '#5AC8FA',
+  belt: {
+    white: '#F5F5F0',
+    blue: '#2E86DE',
+    purple: '#8E44AD',
+    brown: '#8B4513',
+    black: '#1A1A1A',
+  },
+};
+
+export default Colors;
