@@ -10,6 +10,7 @@ import {
   Alert,
 } from 'react-native';
 import { Stack, useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   User,
   Bell,
@@ -20,6 +21,8 @@ import {
   ChevronRight,
   Pencil,
   Save,
+  Crown,
+  Lock,
 } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Colors from '@/constants/colors';
@@ -38,6 +41,7 @@ const BELTS: { value: BeltLevel; label: string }[] = [
 ];
 
 export default function SettingsScreen() {
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const { user, updateUser, resetUser } = useUser();
   const { publishedSessions, totalMatTime } = useSessions();
@@ -161,6 +165,35 @@ export default function SettingsScreen() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
       >
+        <View style={styles.proCard}>
+          <View style={styles.proTop}>
+            <View style={styles.proIconWrap}>
+              <Crown color={Colors.navy} size={20} />
+            </View>
+            <View style={styles.proTitleGroup}>
+              <Text style={styles.proTitle}>MatIQ Pro</Text>
+              <Text style={styles.proSub}>Unlock your full potential</Text>
+            </View>
+            <View style={styles.comingSoonBadge}>
+              <Text style={styles.comingSoonText}>Coming Soon</Text>
+            </View>
+          </View>
+          <View style={styles.proFeatures}>
+            {[
+              'Unlimited session history & export',
+              'Advanced analytics & insights',
+              'Cloud backup & sync',
+              'Custom belt time goals',
+              'Priority support',
+            ].map((feature) => (
+              <View key={feature} style={styles.proFeatureRow}>
+                <Lock color={Colors.gray500} size={13} />
+                <Text style={styles.proFeatureText}>{feature}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
         <View style={styles.section}>
           <View style={styles.sectionHeaderRow}>
             <User color={Colors.gold} size={18} />
@@ -403,7 +436,7 @@ export default function SettingsScreen() {
           <Text style={styles.footerVersion}>Version 1.0.0 · by Frameworks</Text>
         </View>
 
-        <View style={{ height: 40 }} />
+        <View style={{ height: insets.bottom + 40 }} />
       </ScrollView>
     </View>
   );
@@ -663,5 +696,65 @@ const styles = StyleSheet.create({
     color: Colors.gray500,
     fontSize: 11,
     marginTop: 4,
+  },
+  proCard: {
+    backgroundColor: Colors.navyLight,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 28,
+    borderWidth: 1,
+    borderColor: 'rgba(244,196,48,0.35)',
+  },
+  proTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: 16,
+  },
+  proIconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: Colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  proTitleGroup: {
+    flex: 1,
+    gap: 2,
+  },
+  proTitle: {
+    color: Colors.offWhite,
+    fontSize: 17,
+    fontWeight: '700' as const,
+  },
+  proSub: {
+    color: Colors.gray400,
+    fontSize: 12,
+  },
+  comingSoonBadge: {
+    backgroundColor: 'rgba(244,196,48,0.15)',
+    borderWidth: 1,
+    borderColor: 'rgba(244,196,48,0.4)',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  comingSoonText: {
+    color: Colors.gold,
+    fontSize: 11,
+    fontWeight: '700' as const,
+  },
+  proFeatures: {
+    gap: 10,
+  },
+  proFeatureRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  proFeatureText: {
+    color: Colors.gray400,
+    fontSize: 14,
   },
 });

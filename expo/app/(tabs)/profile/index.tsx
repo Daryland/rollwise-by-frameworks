@@ -5,6 +5,7 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
+  Dimensions,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -19,6 +20,8 @@ import {
   Medal,
   GraduationCap,
   Swords,
+  Crown,
+  Lock,
 } from 'lucide-react-native';
 import Colors from '@/constants/colors';
 import { useUser } from '@/providers/UserProvider';
@@ -27,6 +30,10 @@ import { useTechniques } from '@/providers/TechniqueProvider';
 import { BADGE_DEFINITIONS } from '@/constants/badges';
 import { getBeltColor, formatMinutes } from '@/utils/helpers';
 import { Badge } from '@/types';
+
+const SCREEN_WIDTH = Dimensions.get('window').width;
+// 40 = 20px horizontal padding × 2, 24 = two 12px gaps between 3 columns
+const BADGE_ITEM_WIDTH = (SCREEN_WIDTH - 40 - 24) / 3;
 
 const ICON_MAP: Record<string, React.ComponentType<{ color: string; size: number }>> = {
   swords: Swords,
@@ -222,6 +229,35 @@ export default function ProfileScreen() {
           </View>
         </View>
 
+        <View style={styles.proCard}>
+          <View style={styles.proTop}>
+            <View style={styles.proIconWrap}>
+              <Crown color={Colors.navy} size={20} />
+            </View>
+            <View style={styles.proTitleGroup}>
+              <Text style={styles.proTitle}>MatIQ Pro</Text>
+              <Text style={styles.proSub}>Unlock your full potential</Text>
+            </View>
+            <View style={styles.comingSoonBadge}>
+              <Text style={styles.comingSoonText}>Coming Soon</Text>
+            </View>
+          </View>
+          <View style={styles.proFeatures}>
+            {[
+              'Unlimited session history & export',
+              'Advanced analytics & insights',
+              'Cloud backup & sync',
+              'Custom belt time goals',
+              'Priority support',
+            ].map((feature) => (
+              <View key={feature} style={styles.proFeatureRow}>
+                <Lock color={Colors.gray500} size={13} />
+                <Text style={styles.proFeatureText}>{feature}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
         <View style={styles.section}>
           <View style={styles.badgeHeader}>
             <Text style={styles.sectionTitle}>Badges</Text>
@@ -293,7 +329,7 @@ export default function ProfileScreen() {
           </View>
         )}
 
-        <View style={{ height: 40 }} />
+        <View style={{ height: insets.bottom + 80 }} />
       </ScrollView>
     </View>
   );
@@ -489,7 +525,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   badgeItem: {
-    width: '30%' as unknown as number,
+    width: BADGE_ITEM_WIDTH,
     alignItems: 'center',
     gap: 6,
   },
@@ -547,5 +583,65 @@ const styles = StyleSheet.create({
     fontWeight: '700' as const,
     width: 30,
     textAlign: 'right' as const,
+  },
+  proCard: {
+    backgroundColor: Colors.navyLight,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 24,
+    borderWidth: 1,
+    borderColor: 'rgba(244,196,48,0.35)',
+  },
+  proTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: 16,
+  },
+  proIconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: Colors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  proTitleGroup: {
+    flex: 1,
+    gap: 2,
+  },
+  proTitle: {
+    color: Colors.offWhite,
+    fontSize: 17,
+    fontWeight: '800' as const,
+  },
+  proSub: {
+    color: Colors.gray400,
+    fontSize: 12,
+  },
+  comingSoonBadge: {
+    backgroundColor: 'rgba(244,196,48,0.15)',
+    borderWidth: 1,
+    borderColor: 'rgba(244,196,48,0.4)',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  comingSoonText: {
+    color: Colors.gold,
+    fontSize: 11,
+    fontWeight: '700' as const,
+  },
+  proFeatures: {
+    gap: 10,
+  },
+  proFeatureRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  proFeatureText: {
+    color: Colors.gray400,
+    fontSize: 14,
   },
 });

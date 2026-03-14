@@ -199,7 +199,7 @@ export default function HomeScreen() {
           </View>
         )}
 
-        <View style={{ height: 40 }} />
+        <View style={{ height: insets.bottom + 80 }} />
       </ScrollView>
     </View>
   );

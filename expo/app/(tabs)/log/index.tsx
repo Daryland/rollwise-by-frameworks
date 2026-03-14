@@ -396,7 +396,7 @@ export default function LogSessionScreen() {
             </TouchableOpacity>
           </View>
 
-          <View style={{ height: 40 }} />
+          <View style={{ height: insets.bottom + 80 }} />
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
@@ -442,6 +442,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 20,
     paddingTop: 16,
+    paddingBottom: 16,
   },
   section: {
     marginBottom: 24,
@@ -556,7 +557,7 @@ const styles = StyleSheet.create({
   },
   addTagBtn: {
     width: 48,
-    height: 48,
+    alignSelf: 'stretch',
     borderRadius: 12,
     backgroundColor: Colors.gold,
     alignItems: 'center',

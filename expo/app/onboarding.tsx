@@ -365,13 +365,13 @@ const styles = StyleSheet.create({
   },
   stripeRow: {
     flexDirection: 'row',
-    gap: 16,
+    gap: 8,
     marginBottom: 32,
   },
   stripeBtn: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: Colors.card,
     alignItems: 'center',
     justifyContent: 'center',
